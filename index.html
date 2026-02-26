@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SavingsGoal - Track Your Dreams</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 SavingsGoal</h1>
+            <p class="tagline">Turn your dreams into reality, one dollar at a time</p>
+        </header>
+
+        <main>
+            <!-- Setup Section -->
+            <section id="setup-section" class="card">
+                <h2>Set Your Goal</h2>
+                <div class="form-group">
+                    <label for="goal-name">What are you saving for?</label>
+                    <input type="text" id="goal-name" placeholder="e.g., Dream Vacation, New Car, Emergency Fund">
+                </div>
+                <div class="form-group">
+                    <label for="target-amount">Target Amount ($)</label>
+                    <input type="number" id="target-amount" placeholder="5000" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="monthly-contribution">Monthly Contribution ($)</label>
+                    <input type="number" id="monthly-contribution" placeholder="500" min="1">
+                </div>
+                <button id="set-goal-btn" class="btn btn-primary">Start Saving! 🚀</button>
+            </section>
+
+            <!-- Dashboard Section (Hidden initially) -->
+            <section id="dashboard-section" class="card hidden">
+                <div class="goal-header">
+                    <h2 id="display-goal-name">My Savings Goal</h2>
+                    <button id="edit-goal-btn" class="btn btn-small">✏️ Edit</button>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-stats">
+                        <div class="stat">
+                            <span class="stat-label">Current</span>
+                            <span id="current-amount" class="stat-value">$0</span>
+                        </div>
+                        <div class="stat stat-center">
+                            <span id="percent-complete" class="percent-value">0%</span>
+                            <span class="percent-label">Complete</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Target</span>
+                            <span id="target-display" class="stat-value">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar-container">
+                        <div id="progress-bar" class="progress-bar"></div>
+                        <div id="milestone-markers"></div>
+                    </div>
+
+                    <div class="milestone-message" id="milestone-message"></div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <span class="info-icon">📅</span>
+                        <div class="info-content">
+                            <span class="info-label">Estimated Date</span>
+                            <span id="estimated-date" class="info-value">--</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">💰</span>
+                        <div class="info-content">
+                            <span class="info-label">Remaining</span>
+                            <span id="remaining-amount" class="info-value">$0</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-icon">📈</span>
+                        <div class="info-content">
+                            <span class="info-label">Monthly Rate</span>
+                            <span id="monthly-rate" class="info-value">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-savings-section">
+                    <h3>Add to Your Savings</h3>
+                    <div class="add-savings-form">
+                        <input type="number" id="add-amount" placeholder="Amount" min="1">
+                        <input type="text" id="add-note" placeholder="Note (optional)">
+                        <button id="add-savings-btn" class="btn btn-success">Add 💵</button>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3>Savings History</h3>
+                    <ul id="history-list" class="history-list"></ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>💪 Every step counts. Keep going!</p>
+        </footer>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <div id="celebration-overlay" class="celebration-overlay hidden">
+        <div class="celebration-content">
+            <div class="confetti">🎉</div>
+            <h2 id="celebration-title">Milestone Reached!</h2>
+            <p id="celebration-message">You're making amazing progress!</p>
+            <button id="close-celebration" class="btn btn-primary">Keep Going! 🚀</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
